@@ -137,17 +137,36 @@
                 <span>Шалгах пост, чат эсвэл зар</span>
                 <span class="text-[11px] font-normal text-stone-600">(Кирилл + Галиг)</span>
               </label>
-              <div class="flex items-center gap-2">
-                <button id="btn-paste-clipboard" class="text-xs bg-indigo-50 hover:bg-indigo-500/30 text-indigo-800 border border-indigo-500/30 px-2.5 py-1.5 rounded-lg font-medium transition">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-upload-screenshot" type="button" class="text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-500/40 px-2.5 py-1.5 rounded-lg font-semibold transition flex items-center gap-1">
+                  📸 Зураг / Screenshot
+                </button>
+                <input id="screenshot-upload-input" type="file" accept="image/*" class="hidden" />
+                <button id="btn-paste-clipboard" type="button" class="text-xs bg-indigo-50 hover:bg-indigo-500/30 text-indigo-800 border border-indigo-500/30 px-2.5 py-1.5 rounded-lg font-medium transition">
                   📋 Хуулснаа тавих
                 </button>
-                <button id="btn-clear-input" class="text-xs text-stone-600 hover:text-stone-800 px-2 py-1.5 rounded-lg hover:bg-stone-100 transition">
+                <button id="btn-clear-input" type="button" class="text-xs text-stone-600 hover:text-stone-800 px-2 py-1.5 rounded-lg hover:bg-stone-100 transition">
                   Арилгах
                 </button>
               </div>
             </div>
 
-            <textarea id="scanner-input" rows="5" placeholder="Facebook, Messenger, Telegram дээр ирсэн сэжигтэй зурвасаа хуулаад энд тавина уу..." class="w-full rounded-xl bg-[#F7F4EE] border border-stone-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-stone-900 p-3.5 placeholder-stone-400 outline-none transition resize-y"></textarea>
+            <!-- Screenshot Preview & OCR Progress Box -->
+            <div id="screenshot-preview-box" class="hidden mb-3 p-3 rounded-xl bg-[#F7F4EE] border border-emerald-500/40 flex items-center gap-3">
+              <img id="screenshot-thumb" src="" alt="Screenshot preview" class="w-16 h-16 object-cover rounded-lg border border-stone-300 shrink-0 bg-white" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="screenshot-status-text" class="text-xs font-bold text-emerald-800 truncate">📸 Зургаас бичвэр уншиж байна...</span>
+                  <button id="btn-remove-screenshot" type="button" class="text-xs text-stone-500 hover:text-rose-600 px-1.5 py-0.5 rounded">✕</button>
+                </div>
+                <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden mt-2">
+                  <div id="screenshot-ocr-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 15%"></div>
+                </div>
+                <p id="screenshot-hint" class="text-[11px] text-stone-600 mt-1">Монгол кирилл болон латин бичвэрийг автоматаар таньж шалгана.</p>
+              </div>
+            </div>
+
+            <textarea id="scanner-input" rows="5" placeholder="Facebook, Messenger, Telegram дээр ирсэн сэжигтэй зурвасаа хуулах эсвэл дээрх '📸 Зураг / Screenshot' товчоор дэлгэцийн зургаа оруулна уу..." class="w-full rounded-xl bg-[#F7F4EE] border border-stone-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-stone-900 p-3.5 placeholder-stone-400 outline-none transition resize-y"></textarea>
 
             <!-- Live Transliteration Preview -->
             <div id="translit-preview-box" class="hidden mt-3 p-3 rounded-xl bg-stone-100 border border-indigo-500/30 text-xs">
@@ -1063,6 +1082,116 @@ setInterval(() => {
         document.getElementById("scanner-input").value = "";
         document.getElementById("translit-preview-box").classList.add("hidden");
         document.getElementById("highlighted-output").textContent = "Бичвэр оруулаад шалгана уу.";
+      });
+
+      // Screenshot Upload + Paste Image + Browser OCR (Mongolian + English/Latin)
+      let tesseractLoadPromise = null;
+      function loadTesseractLib() {
+        if (window.Tesseract) return Promise.resolve(window.Tesseract);
+        if (tesseractLoadPromise) return tesseractLoadPromise;
+        tesseractLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          s.onload = () => resolve(window.Tesseract);
+          s.onerror = () => {
+            tesseractLoadPromise = null;
+            reject(new Error("OCR сан татахад алдаа гарлаа"));
+          };
+          document.head.appendChild(s);
+        });
+        return tesseractLoadPromise;
+      }
+
+      async function handleScreenshotFile(file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Зөвхөн зураг (PNG, JPG) файл сонгоно уу!");
+          return;
+        }
+        const box = document.getElementById("screenshot-preview-box");
+        const thumb = document.getElementById("screenshot-thumb");
+        const statusText = document.getElementById("screenshot-status-text");
+        const bar = document.getElementById("screenshot-ocr-bar");
+        const hint = document.getElementById("screenshot-hint");
+
+        const reader = new FileReader();
+        reader.onload = (ev) => { thumb.src = ev.target.result; };
+        reader.readAsDataURL(file);
+
+        box.classList.remove("hidden");
+        bar.style.width = "15%";
+        statusText.textContent = "⏳ Зургаас бичвэр уншиж байна (Монгол + Латин)...";
+        hint.textContent = "Эхний удаа 5–10 секунд уншиж болно, түр хүлээнэ үү.";
+
+        if (!navigator.onLine && !window.Tesseract) {
+          bar.style.width = "0%";
+          statusText.textContent = "🟡 Офлайн үед зураг уншигч ажиллахгүй";
+          hint.textContent = "Интернэтэд холбогдоод зургаа дахин оруулах эсвэл бичвэрээ гараар хуулж тавина уу.";
+          return;
+        }
+
+        try {
+          const Tesseract = await loadTesseractLib();
+          bar.style.width = "30%";
+          const result = await Tesseract.recognize(file, "mon+eng", {
+            logger: (m) => {
+              if (m.status === "recognizing text" && typeof m.progress === "number") {
+                const pct = Math.max(30, Math.min(98, Math.round(30 + m.progress * 68)));
+                bar.style.width = pct + "%";
+                statusText.textContent = `⏳ Бичвэр таньж байна... ${pct}%`;
+              }
+            }
+          });
+          const extracted = (result && result.data && result.data.text ? result.data.text : "")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+          bar.style.width = "100%";
+          if (extracted.length >= 3) {
+            statusText.textContent = "✅ Зургаас бичвэр амжилттай уншлаа!";
+            hint.textContent = "Доорх бичвэрийг автоматаар AI шинжилгээнд оруулж байна...";
+            document.getElementById("scanner-input").value = extracted;
+            document.getElementById("btn-run-scan").click();
+          } else {
+            statusText.textContent = "⚠️ Зурган дээрээс тод бичвэр олдсонгүй";
+            hint.textContent = "Бичвэр нь илүү тод харагдах дэлгэцийн зураг оруулах эсвэл текстээ хуулж тавина уу.";
+          }
+        } catch (err) {
+          bar.style.width = "0%";
+          statusText.textContent = "⚠️ Зураг уншихад алдаа гарлаа";
+          hint.textContent = "Интернэт холболтоо шалгаад дахин оролдох эсвэл текстээ хуулж тавина уу.";
+        }
+      }
+
+      const uploadBtn = document.getElementById("btn-upload-screenshot");
+      const uploadInput = document.getElementById("screenshot-upload-input");
+      if (uploadBtn && uploadInput) {
+        uploadBtn.addEventListener("click", () => uploadInput.click());
+        uploadInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleScreenshotFile(e.target.files[0]);
+            e.target.value = "";
+          }
+        });
+      }
+
+      const removeShotBtn = document.getElementById("btn-remove-screenshot");
+      if (removeShotBtn) {
+        removeShotBtn.addEventListener("click", () => {
+          document.getElementById("screenshot-preview-box").classList.add("hidden");
+          document.getElementById("screenshot-thumb").src = "";
+        });
+      }
+
+      // Allow Ctrl+V pasting a screenshot directly into the scanner textarea
+      document.getElementById("scanner-input").addEventListener("paste", (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type && item.type.startsWith("image/")) {
+            e.preventDefault();
+            handleScreenshotFile(item.getAsFile());
+            return;
+          }
+        }
       });
 
       function applyVerdictCardStyle(score) {

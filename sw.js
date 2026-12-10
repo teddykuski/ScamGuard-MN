@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v11-pwa-update';
+const CACHE_NAME = 'scamguard-mn-v12-ocr';
 const CORE_ASSETS = [
   './',
   './index.html',
