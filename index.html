@@ -1127,12 +1127,7 @@ setInterval(() => {
         statusText.textContent = "⏳ Зургаас бичвэр уншиж байна (Монгол + Латин)...";
         hint.textContent = "Эхний удаа 5–10 секунд уншиж болно, түр хүлээнэ үү.";
 
-        if (!navigator.onLine && !window.Tesseract) {
-          bar.style.width = "0%";
-          statusText.textContent = "🟡 Офлайн үед зураг уншигч ажиллахгүй";
-          hint.textContent = "Интернэтэд холбогдоод зургаа дахин оруулах эсвэл бичвэрээ гараар хуулж тавина уу.";
-          return;
-        }
+
 
         try {
           const Tesseract = await loadTesseractLib();

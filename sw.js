@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v13-smishing';
+const CACHE_NAME = 'scamguard-mn-v14-ocrfix';
 const CORE_ASSETS = [
   './',
   './index.html',
