@@ -9,8 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="ScamGuard MN">
   <meta name="description" content="Монгол хэл дээрх цахим залилан, хуурамч мэдээллийг бодит цагт илрүүлэгч AI апп">
   <title>ScamGuard MN — Гар утасны PWA Апп</title>
-  <link id="pwa-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23059669'/%3E%3Cpath d='M256 88l136 56v104c0 92-58 174-136 204-78-30-136-112-136-204V144l136-56z' fill='none' stroke='%23ffffff' stroke-width='32' stroke-linejoin='round'/%3E%3Cpath d='M204 256l36 36 72-76' fill='none' stroke='%23ffffff' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ScamGuard%20MN%20%E2%80%94%20%D0%A6%D0%B0%D1%85%D0%B8%D0%BC%20%D0%B7%D0%B0%D0%BB%D0%B8%D0%BB%D0%B0%D0%BD%20%D0%B8%D0%BB%D1%80%D2%AF%D2%AF%D0%BB%D1%8D%D0%B3%D1%87%22%2C%22short_name%22%3A%22ScamGuard%20MN%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23FBF9F5%22%2C%22theme_color%22%3A%22%23059669%22%7D">
+  <link id="pwa-icon-link" rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link id="pwa-manifest-link" rel="manifest" href="./manifest.json">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -524,12 +525,41 @@ setInterval(() => {
           2. Баруун дээд булангийн <strong>⋮</strong> цэсийг дарна.<br>
           3. <strong>"Install app" / "Add to Home screen"</strong> дарснаар дэлгэц дээр апп болж сууна.
         </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <div class="text-[11px] font-bold text-emerald-900">🔗 Гар утсанд татах албан ёсны линк:</div>
+          <div class="flex items-center gap-2">
+            <input id="pwa-share-url" type="text" readonly value="https://scamguardmongolia.netlify.app/" class="flex-1 bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-stone-800 outline-none" />
+            <button id="btn-copy-app-link" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shrink-0">Хуулах</button>
+          </div>
+          <button id="btn-share-app-link" type="button" class="w-full py-2 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
+            📤 Гэр бүл, найзууд руугаа линк илгээх
+          </button>
+        </div>
         <p class="text-[11px] text-stone-600">
-          💡 <strong>Зөвлөгөө:</strong> Хамгийн найдвартай суулгахын тулд хавсаргасан <code class="text-emerald-800">scamguard_mn_pwa.zip</code>-ийг <strong>Netlify Drop</strong> дээр чирж тавиад гарсан HTTPS линкийг утсан дээрээ нээгээрэй.
+          📶 <strong>Офлайн дэмжлэгтэй:</strong> Нэг удаа суулгасны дараа интернэтгүй үед ч залилан шалгана. Интернэттэй болоход шинэчлэлт автоматаар санал болгоно.
         </p>
       </div>
       <button id="btn-modal-ok" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
         Ойлголоо
+      </button>
+    </div>
+  </div>
+
+  <!-- PWA Update / Back-Online Banner -->
+  <div id="pwa-update-banner" class="fixed bottom-20 sm:bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 hidden p-4 rounded-2xl bg-stone-900 text-white shadow-2xl border border-emerald-500/50 space-y-2.5">
+    <div class="flex items-start gap-2.5">
+      <span class="text-lg leading-none">🔄</span>
+      <div class="flex-1">
+        <div id="pwa-update-title" class="text-xs font-bold text-emerald-300">Шинэ хувилбар бэлэн боллоо!</div>
+        <p id="pwa-update-desc" class="text-[11px] text-stone-200 mt-0.5 leading-relaxed">Интернэтэд холбогдлоо. Шинэ залилангийн дүрэм болон хувилбараа шинэчлэх үү?</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-pwa-apply-update" type="button" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 text-xs font-bold transition">
+        ✨ Одоо шинэчлэх
+      </button>
+      <button id="btn-pwa-dismiss-update" type="button" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold transition">
+        Дараа
       </button>
     </div>
   </div>
@@ -1185,13 +1215,122 @@ setInterval(() => {
       document.getElementById("btn-close-modal").addEventListener("click", () => modal.classList.add("hidden"));
       document.getElementById("btn-modal-ok").addEventListener("click", () => modal.classList.add("hidden"));
 
-      // Online/Offline indicator
+      // Copy & Share mobile install link
+      const copyLinkBtn = document.getElementById("btn-copy-app-link");
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener("click", async () => {
+          const urlVal = document.getElementById("pwa-share-url").value;
+          try {
+            await navigator.clipboard.writeText(urlVal);
+          } catch (_) {
+            const inp = document.getElementById("pwa-share-url");
+            inp.select();
+            document.execCommand("copy");
+          }
+          showToast("Гар утсанд татах линк хуулагдлаа!");
+        });
+      }
+      const shareLinkBtn = document.getElementById("btn-share-app-link");
+      if (shareLinkBtn) {
+        shareLinkBtn.addEventListener("click", async () => {
+          const urlVal = document.getElementById("pwa-share-url").value;
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: "ScamGuard MN — Цахим залилангаас хамгаалагч",
+                text: "Гэр бүл, ахмад настанд зориулсан монгол хэл дээрх цахим залилан шалгагч апп:",
+                url: urlVal
+              });
+              return;
+            } catch (_) {}
+          }
+          try { await navigator.clipboard.writeText(urlVal); } catch (_) {}
+          showToast("Линк хуулагдлаа — чат руугаа paste хийж илгээгээрэй!");
+        });
+      }
+
+      // Online/Offline indicator + Service Worker Update Prompt
+      let swRegistration = null;
+      let waitingWorker = null;
+      let wasOffline = !navigator.onLine;
+      const updateBannerEl = document.getElementById("pwa-update-banner");
+      const updateTitleEl = document.getElementById("pwa-update-title");
+      const updateDescEl = document.getElementById("pwa-update-desc");
+
+      function showUpdateBanner(title, desc) {
+        if (title) updateTitleEl.textContent = title;
+        if (desc) updateDescEl.textContent = desc;
+        updateBannerEl.classList.remove("hidden");
+      }
+
+      document.getElementById("btn-pwa-dismiss-update").addEventListener("click", () => {
+        updateBannerEl.classList.add("hidden");
+      });
+
+      document.getElementById("btn-pwa-apply-update").addEventListener("click", () => {
+        if (waitingWorker) {
+          waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        } else {
+          window.location.reload();
+        }
+      });
+
       function updateNetStatus() {
         const b = document.getElementById("network-status-badge");
-        b.textContent = navigator.onLine ? "🟢 Онлайн (Offline Engine бэлэн)" : "🟡 Офлайн горимд ажиллаж байна";
+        if (navigator.onLine) {
+          b.textContent = "🟢 Онлайн (Offline Engine бэлэн)";
+          if (wasOffline) {
+            wasOffline = false;
+            if (swRegistration) {
+              swRegistration.update().catch(() => {});
+            }
+            showUpdateBanner(
+              "🌐 Интернэтэд холбогдлоо!",
+              "Шинэ залилангийн кейс, дүрэм болон аппын шинэчлэлтийг татаж шинэчлэх үү?"
+            );
+          }
+        } else {
+          wasOffline = true;
+          b.textContent = "🟡 Офлайн горимд ажиллаж байна (Локал AI бэлэн)";
+        }
       }
       window.addEventListener("online", updateNetStatus);
       window.addEventListener("offline", updateNetStatus);
+      updateNetStatus();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          swRegistration = reg;
+          if (reg.waiting) {
+            waitingWorker = reg.waiting;
+            showUpdateBanner(
+              "✨ Аппын шинэ хувилбар бэлэн!",
+              "Шинэ залилангийн дүрэм, сайжруулалт орсон тул одоо шинэчлэх үү?"
+            );
+          }
+          reg.addEventListener("updatefound", () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", () => {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                waitingWorker = newWorker;
+                showUpdateBanner(
+                  "✨ Аппын шинэ хувилбар бэлэн!",
+                  "Шинэ залилангийн дүрэм, сайжруулалт орсон тул одоо шинэчлэх үү?"
+                );
+              }
+            });
+          });
+        }).catch(() => {});
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+          }
+        });
+      }
 
       // Community Reports State & Logic
       const DEFAULT_COMMUNITY_REPORTS = [
