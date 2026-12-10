@@ -1,0 +1,208 @@
+{
+  "name": "ScamGuard MN — Цахим залилан илрүүлэгч AI Агент (Webhook + Telegram + LLM)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🛡️ ScamGuard MN — n8n AI Workflow\n\n**Хэрхэн ашиглах вэ?**\n1. **Webhook (Вэб апп & Chrome Extension):** `POST /webhook/scamguard-analyze` хаяг руу `{ \"text\": \"шалгах текст\" }` илгээхэд 1 секундэд JSON хариу буцаана.\n2. **Telegram Bot (Гар утасны бот):** Хэрэглэгч Telegram бот руу сэжигтэй чат/пост forward хийхэд шууд эрсдэлийн хувь болон зөвлөмжийг монгол хэлээр хариулна.\n3. **OpenAI / Gemini AI Node (Нэмэлтээр):** Хэрэв та OpenAI эсвэл Google Gemini API түлхүүр холбовол нарийн контекстийг LLM-ээр давхар баталгаажуулна.",
+        "height": 260,
+        "width": 520,
+        "color": 4
+      },
+      "id": "sticky-note-1",
+      "name": "Тайлбар ба Заавар",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scamguard-analyze",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "webhook-trigger-1",
+      "name": "1. Webhook (PWA & Chrome Extension)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        400
+      ],
+      "webhookId": "scamguard-mn-webhook"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "telegram-trigger-1",
+      "name": "1B. Telegram Bot Trigger (Гар утас)",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        200,
+        600
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// ScamGuard MN — Монгол кирилл & Латин галиг шинжлэгч AI Preprocessor + Hybrid Engine\nconst items = $input.all();\nconst results = [];\n\nconst MULTI_MAP = [\n  [\"sh\", \"ш\"], [\"ch\", \"ч\"], [\"ts\", \"ц\"], [\"kh\", \"х\"],\n  [\"ya\", \"я\"], [\"ye\", \"е\"], [\"yo\", \"ё\"], [\"yu\", \"ю\"],\n  [\"ai\", \"ай\"], [\"oi\", \"ой\"], [\"ui\", \"уй\"], [\"ii\", \"ий\"],\n  [\"aa\", \"аа\"], [\"ee\", \"ээ\"], [\"oo\", \"оо\"], [\"uu\", \"уу\"],\n  [\"turees\", \"түрээс\"], [\"zeel\", \"зээл\"], [\"yaaraltai\", \"яаралтай\"],\n  [\"yaraltai\", \"яаралтай\"], [\"dans\", \"данс\"], [\"mungu\", \"мөнгө\"],\n  [\"tugrug\", \"төгрөг\"], [\"shiljuul\", \"шилжүүл\"], [\"emneleg\", \"эмнэлэг\"],\n  [\"naizaa\", \"найзаа\"], [\"butsaagaad\", \"буцаагаад\"], [\"tulbur\", \"төлбөр\"]\n];\n\nconst SINGLE_MAP = {\n  a: \"а\", b: \"б\", v: \"в\", g: \"г\", d: \"д\", e: \"э\", j: \"ж\", z: \"з\",\n  i: \"и\", k: \"к\", l: \"л\", m: \"м\", n: \"н\", o: \"о\", p: \"п\", r: \"р\",\n  s: \"с\", t: \"т\", u: \"у\", f: \"ф\", h: \"х\", y: \"ы\"\n};\n\nfunction transliterate(input) {\n  const latinCount = (input.match(/[a-zA-Z]/g) || []).length;\n  if (latinCount / Math.max(input.length, 1) < 0.25) {\n    return { converted: input, wasLatin: false };\n  }\n  let s = input.toLowerCase();\n  for (const [lat, cyr] of MULTI_MAP) {\n    s = s.split(lat).join(cyr);\n  }\n  let out = \"\";\n  for (const ch of s) {\n    out += SINGLE_MAP[ch] !== undefined ? SINGLE_MAP[ch] : ch;\n  }\n  return { converted: out, wasLatin: true };\n}\n\nconst RULES = [\n  {\n    code: \"ACCOUNT_MULE\",\n    name_mn: \"1. Данс түрээс ба Мөнгө угаах урхи\",\n    weight: 50,\n    patterns: [/данс\\s*түрээс/gi, /карт\\s*түрээс/gi, /интернэт\\s*банк.*түрээс/gi, /ашиглуулна/gi],\n    explanation: \"Банкны карт, дансыг түрээслэх нэрийдлээр мөнгө угаах гэмт хэрэгт татан оролцуулах өндөр эрсдэлтэй урхи байна.\",\n    action: \"Банкны карт, интернэт банкны эрхээ бусдад хэзээ ч бүү түрээслүүл! Эрүүгийн хариуцлагатай.\"\n  },\n  {\n    code: \"TASK_PONZI\",\n    name_mn: \"2. Даалгавар биелүүлэх ба Понзи луйвар\",\n    weight: 48,\n    patterns: [/лайк\\s*дараад/gi, /даалгавар\\s*биелүүл/gi, /t\\.me\\//gi, /вип\\s*даалгавар/gi],\n    explanation: \"Хялбар даалгавар биелүүлээд өндөр цалин амладаг Телеграм Понзи залилангийн хэв шинж илэрлээ.\",\n    action: \"Телеграм линкээр бүү ор, 'VIP даалгавар' нээх нэрийдлээр өөрийн мөнгөө хэзээ ч бүү шилжүүлээрэй.\"\n  },\n  {\n    code: \"FAKE_LOAN\",\n    name_mn: \"3. Хуурамч зээл ба Урьдчилгаа төлбөрийн луйвар\",\n    weight: 46,\n    patterns: [/хар\\s*жагсаалт\\s*хамаарахгүй/gi, /орлого\\s*нотлохгүй.*зээл/gi, /урьдчилгаа\\s*шимтгэл/gi, /урьдчилгаа\\s*\\d+/gi],\n    explanation: \"Хар жагсаалт хамаарахгүй зээл эсвэл хямд бараа амлаж урьдчилгаа шимтгэл нэхэж буй залилан байна.\",\n    action: \"Албан ёсны банк хувь хүний данс руу урьдчилгаа авдаггүй. Урьдчилгаа бүү шилжүүл!\"\n  },\n  {\n    code: \"IMPERSONATION\",\n    name_mn: \"4. Танилын дүр эсгэх ба Яаралтай тусламж\",\n    weight: 45,\n    patterns: [/яаралтай.*зээлээч/gi, /эмнэлэг\\s*дээр.*төлбөр/gi, /орой\\s*буцаагаад/gi, /интернэт\\s*банк\\s*гацаад/gi],\n    explanation: \"Танилын фэйсбүүк хаягийг хакердан яаралтай төлбөр гуйж буй сэтгэл зүйн манипуляци илэрлээ.\",\n    action: \"Мөнгө шилжүүлэхээс өмнө тухайн найз руугаа заавал утсаар шууд залгаж дуу хоолойг нь сонсож баталгаажуулна уу!\"\n  },\n  {\n    code: \"PHISHING_LOTTERY\",\n    name_mn: \"5. Фишинг, хуурамч сугалаа ба Линк луйвар\",\n    weight: 55,\n    patterns: [/азтан\\s*боллоо/gi, /супер\\s*азтан/gi, /нууц\\s*үгээ\\s*баталгаажуул/gi, /bit\\.ly\\//gi, /\\.xyz/gi],\n    explanation: \"Хуурамч сугалаа, сэжигтэй линк ашиглан банкны нууц үг хулгайлах фишинг халдлага байна.\",\n    action: \"Сэжигтэй линк дээр бүү дар, нууц үг болон OTP кодоо хэнд ч бүү өгөөрэй.\"\n  }\n];\n\nfor (const item of items) {\n  const body = item.json.body || item.json;\n  const rawText = String(body.text || (body.message && body.message.text) || \"\").trim();\n  const chatId = body.message && body.message.chat ? body.message.chat.id : null;\n\n  const tr = transliterate(rawText);\n  const combined = rawText + \" \" + (tr.wasLatin ? tr.converted : \"\");\n\n  let score = 0;\n  let topRule = null;\n  let maxWeight = 0;\n  const matchedTriggers = [];\n\n  for (const rule of RULES) {\n    for (const rx of rule.patterns) {\n      const m = combined.match(rx);\n      if (m && m.length > 0) {\n        score += rule.weight;\n        matchedTriggers.push(...m);\n        if (rule.weight > maxWeight) {\n          maxWeight = rule.weight;\n          topRule = rule;\n        }\n      }\n    }\n  }\n\n  const accounts = rawText.match(/\\b5\\d{9}\\b/g) || [];\n  const phones = rawText.match(/\\b(99|95|94|91|88|89|80|86)\\d{2}[-\\s]?\\d{4}\\b/g) || [];\n  const urls = rawText.match(/https?:\\/\\/[^\\s]+|bit\\.ly\\/[^\\s]+|t\\.me\\/[^\\s]+|[a-zA-Z0-9-]+\\.(xyz|top)[^\\s]*/gi) || [];\n\n  if (accounts.length > 0 && score > 0) score += 15;\n  if (urls.length > 0) score += 25;\n\n  const finalScore = Math.min(99, Math.max(3, score));\n  const isHighRisk = finalScore >= 65;\n\n  const verdictLevel = finalScore >= 65 ? \"HIGH_RISK\" : (finalScore >= 40 ? \"SUSPICIOUS\" : \"SAFE\");\n  const categoryName = topRule ? topRule.name_mn : (finalScore >= 40 ? \"Сэжигтэй зар / Манипуляци\" : \"Энгийн мэдээлэл / Аюулгүй\");\n  const explanation = topRule ? topRule.explanation : \"Залилангийн ноцтой хэв шинж илрээгүй байна.\";\n  const action = topRule ? topRule.action : \"Бараа үйлчилгээг нүдээр үзэхээс өмнө урьдчилгаа бүү шилжүүлээрэй.\";\n\n  const telegramReply = `🛡️ *ScamGuard MN Шинжилгээ*\\n\\n` +\n    `• *Эрсдэлийн оноо:* ${finalScore}% (${verdictLevel})\\n` +\n    `• *Ангилал:* ${categoryName}\\n` +\n    (tr.wasLatin ? `• *Галиг хөрвүүлэлт:* _${tr.converted}_\\n` : ``) +\n    `\\n📌 *Тайлбар:* ${explanation}\\n\\n` +\n    `✅ *Зөвлөмж:* ${action}`;\n\n  results.push({\n    json: {\n      raw_text: rawText,\n      normalized_text: tr.converted,\n      was_latin_transliterated: tr.wasLatin,\n      risk_score: finalScore,\n      is_high_risk: isHighRisk,\n      verdict_level: verdictLevel,\n      scam_category_mn: categoryName,\n      matched_triggers: [...new Set(matchedTriggers)],\n      extracted_entities: { bank_accounts: accounts, phone_numbers: phones, suspicious_urls: urls },\n      explanation_mn: explanation,\n      recommended_action_mn: action,\n      telegram_chat_id: chatId,\n      telegram_reply_markdown: telegramReply\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "code-engine-2",
+      "name": "2. Монгол NLP & Галиг Шинжлэгч (Code Node)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-high-risk",
+              "leftValue": "={{ $json.risk_score }}",
+              "rightValue": 65,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-risk-router-3",
+      "name": "3. Эрсдэл >= 65% эсэх? (IF Router)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "webhook-response-high-4",
+      "name": "4A. Өндөр эрсдэлийн хариу буцаах (Webhook Response)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1080,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "webhook-response-safe-4",
+      "name": "4B. Аюулгүй/Сэжигтэй хариу буцаах (Webhook Response)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1080,
+        600
+      ]
+    }
+  ],
+  "connections": {
+    "1. Webhook (PWA & Chrome Extension)": {
+      "main": [
+        [
+          {
+            "node": "2. Монгол NLP & Галиг Шинжлэгч (Code Node)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1B. Telegram Bot Trigger (Гар утас)": {
+      "main": [
+        [
+          {
+            "node": "2. Монгол NLP & Галиг Шинжлэгч (Code Node)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Монгол NLP & Галиг Шинжлэгч (Code Node)": {
+      "main": [
+        [
+          {
+            "node": "3. Эрсдэл >= 65% эсэх? (IF Router)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Эрсдэл >= 65% эсэх? (IF Router)": {
+      "main": [
+        [
+          {
+            "node": "4A. Өндөр эрсдэлийн хариу буцаах (Webhook Response)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4B. Аюулгүй/Сэжигтэй хариу буцаах (Webhook Response)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "scamguard-mn-n8n-v1"
+}

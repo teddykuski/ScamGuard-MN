@@ -1,0 +1,16 @@
+{
+  "name": "ScamGuard MN — Гэр бүлийн цахим хамгаалагч",
+  "short_name": "ScamGuard MN",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
