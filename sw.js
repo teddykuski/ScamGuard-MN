@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v6-context';
+const CACHE_NAME = 'scamguard-mn-v7-police2026';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html', './manifest.json', './icon.svg'])));

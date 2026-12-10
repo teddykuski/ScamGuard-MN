@@ -742,11 +742,11 @@ setInterval(() => {
     }
 
     const RULES = [
-      { category: "ACCOUNT_MULE", weight: 50, type: "financial", patterns: [/данс\s*түрээс/gi, /карт\s*түрээс/gi, /интернэт\s*банк.*түрээс/gi, /ашиглуулна/gi, /иргэний\s*үнэмлэх.*(?:банк|данс)/gi, /(?:банкны|хаан\s*банкны).*данс.*(?:байхад|хангалттай)/gi] },
-      { category: "TASK_PONZI", weight: 45, type: "promise", patterns: [/лайк\s*дараад/gi, /даалгавар\s*биелүүл/gi, /t\.me\//gi, /вип\s*даалгавар/gi] },
-      { category: "FAKE_LOAN", weight: 45, type: "financial", patterns: [/хар\s*жагсаалт\s*хамаарахгүй/gi, /орлого\s*нотлохгүй.*зээл/gi, /урьдчилгаа\s*шимтгэл/gi, /урьдчилгаа\s*\d+/gi] },
-      { category: "IMPERSONATION", weight: 42, type: "urgency", patterns: [/яаралтай.*зээлээч/gi, /эмнэлэг\s*дээр.*төлбөр/gi, /орой\s*буцаагаад/gi, /интернэт\s*банк\s*гацаад/gi] },
-      { category: "PHISHING_LOTTERY", weight: 55, type: "promise", patterns: [/азтан\s*боллоо/gi, /супер\s*азтан/gi, /нууц\s*үгээ\s*баталгаажуул/gi, /bit\.ly\//gi, /\.xyz/gi] },
+      { category: "ACCOUNT_MULE", weight: 50, type: "financial", patterns: [/данс\s*түрээс/gi, /карт\s*түрээс/gi, /интернэт\s*банк.*түрээс/gi, /ашиглуулна/gi, /иргэний\s*үнэмлэх.*(?:банк|данс)/gi, /(?:банкны|хаан\s*банкны).*данс.*(?:байхад|хангалттай)/gi, /данс.*(?:биткойн|крипто)/gi] },
+      { category: "TASK_PONZI", weight: 45, type: "promise", patterns: [/лайк\s*дараад/gi, /даалгавар\s*биелүүл/gi, /t\.me\//gi, /вип\s*даалгавар/gi, /мөнгө\s*өсгө/gi, /20%\s*урамшуулал/gi, /цагийн\s*ажил.*(?:телеграм|мөнгө)/gi] },
+      { category: "FAKE_LOAN", weight: 45, type: "financial", patterns: [/хар\s*жагсаалт\s*хамаарахгүй/gi, /орлого\s*нотлохгүй.*зээл/gi, /урьдчилгаа\s*шимтгэл/gi, /урьдчилгаа\s*\d+/gi, /(?:мал|мах).*урьдчилгаа/gi, /үзмэрч|зурхайч/gi, /үнэт\s*чулуу\s*угаа/gi] },
+      { category: "IMPERSONATION", weight: 42, type: "urgency", patterns: [/яаралтай.*зээлээч/gi, /эмнэлэг\s*дээр.*төлбөр/gi, /орой\s*буцаагаад/gi, /интернэт\s*банк\s*гацаад/gi, /зээлээ\s*хаагаад/gi, /цагийн\s*дараа.*өг/gi, /нэг\s*удаагийн\s*код/gi] },
+      { category: "PHISHING_LOTTERY", weight: 55, type: "promise", patterns: [/азтан\s*боллоо/gi, /супер\s*азтан/gi, /нууц\s*үгээ\s*баталгаажуул/gi, /bit\.ly\//gi, /\.xyz/gi, /хусаад\s*хож/gi, /хүрд\s*эргүүл/gi, /судалгаа.*урамшуулал/gi, /баталгаажуулах\s*код|otp\s*код/gi, /хүн\s*бүр\s*хожих/gi] },
       { category: "GENERAL_MANIPULATION", weight: 22, type: "urgency", patterns: [/яаралтай/gi, /өдөрт\s*\d+[\s,]*\d*\s*(к|₮|т|төгрөг)/gi, /шууд\s*бэлнээр/gi, /ямар\s*ч\s*эрсдэлгүй/gi] }
     ];
 
