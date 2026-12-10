@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v8-cases25';
+const CACHE_NAME = 'scamguard-mn-v10-hybrid';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./', './index.html', './manifest.json', './icon.svg'])));
