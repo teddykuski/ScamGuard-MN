@@ -168,14 +168,14 @@
 
             <textarea id="scanner-input" rows="5" placeholder="Facebook, Messenger, Telegram дээр ирсэн сэжигтэй зурвасаа хуулах эсвэл дээрх '📸 Зураг / Screenshot' товчоор дэлгэцийн зургаа оруулна уу..." class="w-full rounded-xl bg-[#F7F4EE] border border-stone-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-stone-900 p-3.5 placeholder-stone-400 outline-none transition resize-y"></textarea>
 
-            <!-- Live Transliteration Preview -->
-            <div id="translit-preview-box" class="hidden mt-3 p-3 rounded-xl bg-stone-100 border border-indigo-500/30 text-xs">
-              <div class="flex items-center justify-between text-indigo-800 font-medium mb-1">
-                <span>🔤 Латин галигаас хөрвүүлсэн утга:</span>
-                <span class="text-[10px] bg-indigo-50 px-1.5 py-0.5 rounded">NLP Preprocessor</span>
-              </div>
-              <p id="translit-preview-text" class="text-stone-700 italic"></p>
-            </div>
+            <!-- Live Transliteration Preview (Collapsed by default for clean UX) -->
+            <details id="translit-preview-box" class="hidden mt-3 p-2.5 rounded-xl bg-stone-100/90 border border-stone-200 text-xs">
+              <summary class="cursor-pointer flex items-center justify-between text-stone-700 font-medium select-none">
+                <span>🔤 Латин галиг → Кирилл хөрвүүлэлт харах</span>
+                <span class="text-[10px] bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">NLP</span>
+              </summary>
+              <p id="translit-preview-text" class="text-stone-700 italic mt-2 pt-2 border-t border-stone-200 leading-relaxed"></p>
+            </details>
 
             <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -703,8 +703,16 @@ setInterval(() => {
       ["ug", "үг"], ["vg", "үг"]
     ].sort((a, b) => b[0].length - a[0].length);
 
+    const ENGLISH_STOPWORDS = new Set([
+      "this","message","from","unsaved","number","beware","smishing","phishing",
+      "block","report","monday","tuesday","wednesday","thursday","friday","saturday","sunday",
+      "january","february","march","april","may","june","july","august","september","october","november","december",
+      "facebook","messenger","telegram","tiktok","youtube","instagram","whatsapp","viber",
+      "iphone","macbook","samsung","android","gmail","google","chrome","safari","socialpay","otp","vip","sms","pm","am","the","and","for","your","with"
+    ]);
+
     function transliterateWordWithHarmony(word, prevWordCyr) {
-      if (!/[a-z]/.test(word) || word.startsWith("__url_")) return word;
+      if (!/[a-z]/.test(word) || word.startsWith("__url_") || ENGLISH_STOPWORDS.has(word)) return word;
 
       let w = word;
 
@@ -1141,10 +1149,16 @@ setInterval(() => {
               }
             }
           });
+          const UI_NOISE_RX = /^(?:this message is from|beware of|block number|report message|active now|идэвхтэй|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2}:\d{2}\s*(?:am|pm)?$)/i;
           const extracted = (result && result.data && result.data.text ? result.data.text : "")
             .split("\n")
-            .map((ln) => ln.replace(/[|~`]+/g, " ").replace(/\s{2,}/g, " ").trim())
-            .filter((ln) => ln.length >= 3 && /[a-zA-Zа-яА-ЯөүӨҮёЁ0-9]/.test(ln))
+            .map((ln) => ln.replace(/[|~`_^]+/g, " ").replace(/\s{2,}/g, " ").trim())
+            .filter((ln) => {
+              if (ln.length < 4) return false;
+              if (UI_NOISE_RX.test(ln)) return false;
+              const alnum = (ln.match(/[a-zA-Zа-яА-ЯөүӨҮёЁ0-9]/g) || []).length;
+              return alnum >= 3 && (alnum / ln.length) >= 0.45;
+            })
             .join("\n")
             .replace(/https?:\/(?!\/)/gi, (m) => m + "/")
             .trim();
