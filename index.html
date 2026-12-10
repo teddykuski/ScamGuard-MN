@@ -695,6 +695,7 @@ setInterval(() => {
       ["vgnv", "өгнө"], ["shuud", "шууд"], ["tanid", "танд"], ["bolon", "болон"],
       ["baina", "байна"], ["bna", "байна"], ["bn", "байна"],
       ["aztan", "азтан"], ["super", "супер"], ["like", "лайк"], ["linkeer", "линкээр"],
+      ["kholboosoor", "холбоосоор"], ["holboosoor", "холбоосоор"], ["khurgeye", "хүргэе"], ["khvrgeye", "хүргэе"], ["hurgeye", "хүргэе"], ["dansand", "дансанд"], ["orloo", "орлоо"], ["avakhyn", "авахын"], ["avahiin", "авахын"], ["uuniig", "үүнийг"], ["vvniig", "үүнийг"], ["oyutolgoi", "оюутолгой"], ["bayar", "баяр"], ["tany", "таны"], ["tani", "таны"], ["tuld", "тулд"], ["orno", "орно"],
       ["link", "линк"], ["baraa", "бараа"], ["gutal", "гутал"], ["zarna", "зарна"],
       ["shine", "шинэ"], ["deer", "дээр"], ["hiih", "хийх"], ["oloh", "олох"],
       ["orj", "орж"], ["une", "үнэ"], ["vne", "үнэ"],
@@ -749,7 +750,11 @@ setInterval(() => {
       if (latinRatio < 0.25) return { converted: input, wasLatin: false };
 
       const protectedTokens = [];
-      let s = input.replace(/(https?:\/\/[^\s]+|(?:t\.me|bit\.ly|tinyurl\.com)\/[^\s]+|[a-zA-Z0-9.-]+\.(?:xyz|top|click|site|online|mn|com|net|org)(?:\/[^\s]*)?)/gi, (m) => {
+      let cleanedInput = input
+        .replace(/ü/g, "ү").replace(/Ü/g, "Ү")
+        .replace(/ö/g, "ө").replace(/Ö/g, "Ө")
+        .replace(/https?:\/(?!\/)/gi, (m) => m + "/");
+      let s = cleanedInput.replace(/(https?:\/\/[^\s]+|(?:t\.me|bit\.ly|tinyurl\.com)\/[^\s]+|[a-zA-Z0-9.-]+\.(?:buzz|xyz|top|click|site|online|vip|icu|info|shop|pro|live|club|win|link|cc|mn|com|net|org)(?:\/[^\s]*)?)/gi, (m) => {
         const idx = protectedTokens.push(m) - 1;
         return "__URL_" + idx + "__";
       });
@@ -801,7 +806,7 @@ setInterval(() => {
       { category: "TASK_PONZI", weight: 45, type: "promise", patterns: [/лайк\s*дараад/gi, /даалгавар\s*биелүүл/gi, /t\.me\//gi, /вип\s*даалгавар/gi, /мөнгө\s*өсгө/gi, /20%\s*урамшуулал/gi, /цагийн\s*ажил.*(?:телеграм|мөнгө)/gi] },
       { category: "FAKE_LOAN", weight: 45, type: "financial", patterns: [/хар\s*жагсаалт\s*хамаарахгүй/gi, /орлого\s*нотлохгүй.*зээл/gi, /урьдчилгаа\s*шимтгэл/gi, /урьдчилгаа\s*\d+/gi, /(?:мал|мах).*урьдчилгаа/gi, /үзмэрч|зурхайч/gi, /үнэт\s*чулуу\s*угаа/gi] },
       { category: "IMPERSONATION", weight: 42, type: "urgency", patterns: [/яаралтай.*зээлээч/gi, /эмнэлэг\s*дээр.*төлбөр/gi, /орой\s*буцаагаад/gi, /интернэт\s*банк\s*гацаад/gi, /зээлээ\s*хаагаад/gi, /зээл\s*хаах/gi, /найзаа.*(?:зээл|данс|шилжүүл|яаралтай)/gi, /цагийн\s*дараа.*өг/gi, /нэг\s*удаагийн\s*код/gi] },
-      { category: "PHISHING_LOTTERY", weight: 55, type: "promise", patterns: [/азтан\s*боллоо/gi, /супер\s*азтан/gi, /нууц\s*үгээ\s*баталгаажуул/gi, /bit\.ly\//gi, /\.xyz/gi, /хусаад\s*хож/gi, /хүрд\s*эргүүл/gi, /судалгаа.*урамшуулал/gi, /баталгаажуулах\s*код|otp\s*код/gi, /хүн\s*бүр\s*хожих/gi] },
+      { category: "PHISHING_LOTTERY", weight: 55, type: "promise", patterns: [/азтан\s*боллоо/gi, /супер\s*азтан/gi, /нууц\s*үгээ\s*баталгаажуул/gi, /bit\.ly\//gi, /\.(?:xyz|buzz|top|click|vip|icu|shop|site|online)/gi, /хусаад\s*хож/gi, /хүрд\s*эргүүл/gi, /судалгаа.*урамшуулал/gi, /баталгаажуулах\s*код|otp\s*код/gi, /хүн\s*бүр\s*хожих/gi, /таны\s*дансанд.*(?:төгрөг|орлоо)/gi, /авахын\s*тулд.*холбоос/gi, /холбоосоор\s*орно\s*уу/gi, /оюу\s*толгой.*(?:орлоо|холбоос|buzz|авах)/gi, /oyutolgoi\.(?!mn\b)/gi] },
       { category: "GENERAL_MANIPULATION", weight: 22, type: "urgency", patterns: [/яаралтай/gi, /өдөрт\s*\d+[\s,]*\d*\s*(к|₮|т|төгрөг)/gi, /шууд\s*бэлнээр/gi, /ямар\s*ч\s*эрсдэлгүй/gi] }
     ];
 
@@ -829,7 +834,7 @@ setInterval(() => {
 
       const accounts = rawText.match(/\b5\d{9}\b/g) || [];
       const phones = rawText.match(/\b(99|95|94|91|88|89|80|86)\d{2}[-\s]?\d{4}\b/g) || [];
-      const urls = rawText.match(/https?:\/\/[^\s]+|bit\.ly\/[^\s]+|[a-zA-Z0-9-]+\.(xyz|top|click)[^\s]*/gi) || [];
+      const urls = rawText.match(/https?:\/+[^\s]+|bit\.ly\/[^\s]+|[a-zA-Z0-9-]+\.(buzz|xyz|top|click|vip|icu|site|online|shop|pro|info)[^\s]*/gi) || [];
 
       if (accounts.length > 0 && totalScore > 0) totalScore += 15;
       if (urls.length > 0) totalScore += 25;
@@ -1142,7 +1147,11 @@ setInterval(() => {
             }
           });
           const extracted = (result && result.data && result.data.text ? result.data.text : "")
-            .replace(/\n{3,}/g, "\n\n")
+            .split("\n")
+            .map((ln) => ln.replace(/[|~`]+/g, " ").replace(/\s{2,}/g, " ").trim())
+            .filter((ln) => ln.length >= 3 && /[a-zA-Zа-яА-ЯөүӨҮёЁ0-9]/.test(ln))
+            .join("\n")
+            .replace(/https?:\/(?!\/)/gi, (m) => m + "/")
             .trim();
           bar.style.width = "100%";
           if (extracted.length >= 3) {
