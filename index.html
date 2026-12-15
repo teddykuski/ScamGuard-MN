@@ -8,6 +8,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ScamGuard MN">
   <meta name="description" content="Монгол хэл дээрх цахим залилан, хуурамч мэдээллийг бодит цагт илрүүлэгч AI апп">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scamguardmongolia.netlify.app/">
+  <meta property="og:title" content="ScamGuard MN — Монгол цахим залилан шалгагч AI апп">
+  <meta property="og:description" content="Сэжигтэй зар, SMS, чат, зургаа 1 секундэд шалгаарай. Татах шаардлагагүй — утсаараа шууд ашиглана!">
+  <meta property="og:image" content="https://scamguardmongolia.netlify.app/icon-512.png">
   <title>ScamGuard MN — Гар утасны PWA Апп</title>
   <link id="pwa-icon-link" rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -112,6 +118,22 @@
       </div>
     </div>
   </header>
+  <!-- In-App Browser (FB Messenger / Instagram) Helper Banner for iPhone -->
+  <div id="inapp-browser-banner" class="hidden bg-sky-50 border-b border-sky-300 text-sky-950 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start gap-2">
+        <span class="text-base">📱</span>
+        <div>
+          <strong>Та Messenger дотроос нээсэн байна!</strong> Яг эндээс <strong>шууд ашиглаж болно</strong>. Харин iPhone дэлгэц дээрээ апп болгож суулгах бол баруун доод/дээд <strong>⋯</strong> → <strong>Open in Safari (Safari-аар нээх)</strong> дарна уу.
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="copyDirectAppUrl()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">📋 Линк хуулах</button>
+        <button onclick="document.getElementById('inapp-browser-banner').classList.add('hidden')" class="px-2 py-1 text-sky-700 font-bold">✕</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Context Banner with Grounded 2026 Statistics -->
   <div class="bg-white border-b border-stone-200">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v17-panic';
+const CACHE_NAME = 'scamguard-mn-v18-ios-fix';
 const CORE_ASSETS = [
   './',
   './index.html',
