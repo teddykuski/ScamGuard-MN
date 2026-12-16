@@ -95,9 +95,6 @@
           <button data-tab="dataset" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-700 hover:text-stone-900 hover:bg-stone-100">
             📊 Датасет (<span id="dataset-count-badge">16</span>)
           </button>
-          <button data-tab="code" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-700 hover:text-stone-900 hover:bg-stone-100">
-            💻 Код
-          </button>
         </nav>
 
         <!-- Install PWA Button -->
@@ -226,30 +223,18 @@
 
               <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                 <button id="btn-run-scan" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
-                  <span>⚡ AI Шинжилгээ (Локал + n8n)</span>
+                  <span>🔍 Шинжлэх (Шүүлтүүр + Gemini AI)</span>
                 </button>
               </div>
             </div>
           </div>
-
-          <!-- n8n Cloud Live Webhook Panel -->
-          <div class="bg-white shadow-sm border border-rose-500/40 rounded-2xl p-4 sm:p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-500/30 text-[11px] font-bold">n8n Cloud POST</span>
-                <h3 class="text-xs sm:text-sm font-semibold text-stone-900">Таны n8n сервертэй (`boodoo11.app.n8n.cloud`) шууд холбогдсон</h3>
-              </div>
-              <select id="n8n-url-mode" class="bg-[#F7F4EE] border border-stone-300 rounded-lg px-2.5 py-1 text-[11px] text-stone-800 outline-none">
-                <option value="https://boodoo11.app.n8n.cloud/webhook/scamguard-analyze">Production URL (/webhook/... — Publish дарсны дараа)</option>
-                <option value="https://boodoo11.app.n8n.cloud/webhook-test/scamguard-analyze">Test URL (/webhook-test/... — Execute дарсны дараа)</option>
-              </select>
-            </div>
-            <p id="n8n-status-msg" class="text-xs text-stone-700 leading-relaxed">
-              💡 <strong>Нэг товчоор ажиллана:</strong> Дээрх <strong>"⚡ AI Шинжилгээ (Локал + n8n)"</strong> товчийг дарахад локал систем 0.1 секундэд шууд шалгаж, давхар таны <strong>n8n + Gemini AI</strong> руу илгээж баруун талын үр дүнгийн картыг шинэчилнэ.
+          <!-- Clean Hybrid Analysis Status Bar (No internal server URLs exposed) -->
+          <div class="bg-white shadow-sm border border-stone-200 rounded-2xl px-4 py-3">
+            <p id="ai-status-msg" class="text-xs text-stone-700 leading-relaxed">
+              🛡️ <strong>Хосолсон шалгалт:</strong> Эхлээд дотоод дүрмийн шүүлтүүр түгээмэл залилангийн шинжийг шалгаж, дараа нь серверийн <strong>Gemini AI</strong> гүнзгий шинжилгээгээр баталгаажуулна.
             </p>
           </div>
-
-          <!-- Highlighted Text Breakdown Box -->
+<!-- Highlighted Text Breakdown Box -->
           <div class="bg-white shadow-sm border border-stone-200 rounded-2xl p-4 sm:p-5">
             <h3 class="text-sm font-semibold text-stone-800 mb-2 flex items-center justify-between">
               <span>Илэрсэн эрсдэлтэй үг хэллэгүүд</span>
@@ -266,7 +251,7 @@
           <div id="verdict-card" class="bg-white shadow-sm border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xl transition-all">
             <div class="flex items-center justify-between mb-4 gap-2">
               <div>
-                <span class="text-[11px] uppercase tracking-wider text-stone-600 font-semibold">AI Эрсдэлийн Үнэлгээ</span>
+                <span class="text-[11px] uppercase tracking-wider text-stone-600 font-semibold">Эрсдэлийн үнэлгээ (Дүрэм + AI)</span>
                 <h2 id="verdict-title" class="text-base sm:text-lg font-bold text-stone-900 mt-0.5">Шинжилгээ хийхэд бэлэн</h2>
               </div>
               <div id="verdict-badge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-stone-100 text-stone-700 border border-stone-300 shrink-0">
@@ -292,7 +277,7 @@
               </div>
 
               <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span class="text-stone-600 text-xs block mb-1">AI Тайлбар:</span>
+                <span class="text-stone-600 text-xs block mb-1">Шинжилгээний тайлбар:</span>
                 <p id="verdict-explanation" class="text-stone-800 text-xs leading-relaxed">...</p>
               </div>
 
@@ -314,9 +299,9 @@
             </div>
 
             <div class="mt-4 pt-3 border-t border-stone-200 flex items-center justify-between gap-2">
-              <span class="text-xs text-stone-600">Датасетэд нэмэх үү?</span>
+              <span class="text-xs text-stone-600">Шинэ залилан мэдээлэх үү?</span>
               <button id="btn-save-to-dataset" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-medium text-emerald-800 border border-stone-300 transition">
-                + Датасетэд хадгалах
+                📩 Хяналтын санд илгээх
               </button>
             </div>
           </div>
@@ -475,60 +460,7 @@
     </section>
 
     <!-- TAB 4: CODE & PWA DEPLOYMENT -->
-    <section id="view-code" class="tab-view hidden space-y-5">
-      <div class="bg-white shadow-sm border border-stone-200 rounded-2xl p-4 sm:p-5">
-        <h2 class="text-base sm:text-lg font-bold text-stone-900 mb-1">💻 Утасны Апп (PWA) болгож байршуулах ба Chrome Extension код</h2>
-        <p class="text-xs text-stone-600 mb-4">
-          Таны хамтран ажиллах баг эсвэл иргэд утсандаа татаж суулгахын тулд хавсаргасан <code class="text-emerald-800">scamguard_mn_pwa.zip</code> файлыг задлаад <strong>Netlify Drop</strong> (app.netlify.com/drop) эсвэл <strong>Vercel / GitHub Pages</strong> дээр чирж тавихад л 30 секундийн дотор HTTPS линк гарч, бүх iPhone/Android утсанд шууд апп болж сууна.
-        </p>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-[#F7F4EE] border border-stone-200 rounded-xl p-4 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono font-bold text-emerald-700">manifest.json (Chrome Extension)</span>
-              <button data-copy-target="code-manifest" class="copy-code-btn text-xs px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-800 transition">Хуулах</button>
-            </div>
-            <pre id="code-manifest" class="text-[11px] font-mono text-stone-700 overflow-x-auto custom-scrollbar leading-relaxed">{
-  "manifest_version": 3,
-  "name": "ScamGuard MN - Цахим залилан илрүүлэгч",
-  "version": "1.0.0",
-  "permissions": ["activeTab", "storage"],
-  "content_scripts": [
-    {
-      "matches": ["*://*.facebook.com/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    }
-  ]
-}</pre>
-          </div>
-          <div class="bg-[#F7F4EE] border border-stone-200 rounded-xl p-4 flex flex-col">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-mono font-bold text-amber-700">content.js (DOM Scanner)</span>
-              <button data-copy-target="code-contentjs" class="copy-code-btn text-xs px-2.5 py-1 rounded bg-stone-100 hover:bg-stone-200 text-stone-800 transition">Хуулах</button>
-            </div>
-            <pre id="code-contentjs" class="text-[11px] font-mono text-stone-700 overflow-x-auto custom-scrollbar leading-relaxed">const SCAM_PATTERNS = [
-  /данс\s*түрээс/i, /карт\s*түрээс/i,
-  /хар\s*жагсаалт\s*хамаарахгүй/i, /урьдчилгаа\s*шимтгэл/i,
-  /яаралтай.*зээлээч/i, /даалгавар\s*биелүүл/i
-];
-setInterval(() => {
-  document.querySelectorAll('[dir="auto"]').forEach(el => {
-    if (el.dataset.scamguardScanned) return;
-    const text = el.innerText || "";
-    if (text.length < 25) return;
-    el.dataset.scamguardScanned = "true";
-    if (SCAM_PATTERNS.some(rx => rx.test(text))) {
-      const b = document.createElement("div");
-      b.style.cssText = "background:#450a0a;color:#fecaca;border:1px solid #ef4444;padding:8px;border-radius:8px;margin-top:8px;font-size:12px;";
-      b.innerText = "⚠️ ScamGuard MN: Цахим залилангийн хэв шинжтэй байна!";
-      el.appendChild(b);
-    }
-  });
-}, 2000);</pre>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
   </main>
 
@@ -549,10 +481,6 @@ setInterval(() => {
     <button data-tab="dataset" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-stone-600">
       <span class="text-base">📊</span>
       <span class="text-[10px] font-medium">Датасет</span>
-    </button>
-    <button data-tab="code" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-stone-600">
-      <span class="text-base">💻</span>
-      <span class="text-[10px] font-medium">Код</span>
     </button>
   </nav>
 
@@ -935,12 +863,12 @@ setInterval(() => {
         FAKE_LOAN: "3. Хуурамч зээл ба Урьдчилгаа төлбөрийн луйвар",
         IMPERSONATION: "4. Танилын дүр эсгэх ба Яаралтай тусламж",
         PHISHING_LOTTERY: "5. Фишинг, хуурамч сугалаа ба Линк луйвар",
-        SAFE: "Энгийн мэдээлэл / Аюулгүй"
+        SAFE: "Түгээмэл залилангийн шинж илрээгүй"
       };
       if (finalScore >= 40 && topCat === "SAFE") topCat = "FAKE_LOAN";
 
-      let explanation = "Залилангийн болон сэтгэл зүйн дарамтын ноцтой хэв шинж илрээгүй байна.";
-      let action = "Энгийн зар байна. Бараагаа нүдээр үзэхээс нааш урьдчилгаа мөнгө бүү шилжүүлээрэй.";
+      let explanation = "Манай санд бүртгэгдсэн түгээмэл залилангийн хэв шинж илрээгүй. Гэхдээ энэ нь 100% аюулгүй гэсэн баталгаа БИШ — мөнгө шилжүүлэхээс өмнө банк эсвэл танил руугаа утсаар заавал шалгаарай.";
+      let action = "Түгээмэл залилангийн шинж илрээгүй ч шинэ төрлийн луйвар байж болзошгүй. Бараагаа нүдээр үзэж, танил/банк руугаа залгаж баталгаажуулалгүй мөнгө бүү шилжүүлээрэй.";
 
       if (finalScore >= 75) {
         if (topCat === "ACCOUNT_MULE") {
@@ -1023,13 +951,15 @@ setInterval(() => {
         cardEl.className = "bg-white shadow-sm border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
         actionBoxEl.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-500/40";
       } else {
-        scoreEl.className = "text-3xl font-extrabold text-emerald-700";
-        barEl.className = "h-full bg-emerald-500 transition-all duration-500";
-        badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40 shrink-0";
-        badgeEl.textContent = "✅ АЮУЛГҮЙ";
-        titleEl.textContent = "Эрсдэл илрээгүй";
-        cardEl.className = "bg-white shadow-sm border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
-        actionBoxEl.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-500/30";
+        scoreEl.textContent = "Шинж илрээгүй";
+        scoreEl.className = "text-xl font-extrabold text-sky-800";
+        barEl.style.width = "12%";
+        barEl.className = "h-full bg-sky-400 transition-all duration-500";
+        badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-300 shrink-0";
+        badgeEl.textContent = "ℹ️ ТАНИЛ ШИНЖГҮЙ";
+        titleEl.textContent = "Түгээмэл шинж илрээгүй";
+        cardEl.className = "bg-white shadow-sm border border-sky-300 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
+        actionBoxEl.className = "p-3.5 rounded-xl bg-sky-50 border border-sky-200";
       }
 
       document.getElementById("verdict-category").textContent = result.categoryName;
@@ -1306,21 +1236,22 @@ setInterval(() => {
           cardEl.className = "bg-white shadow-sm border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
           actionBoxEl.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-500/40";
         } else {
-          scoreEl.className = "text-3xl font-extrabold text-emerald-700";
-          barEl.className = "h-full bg-emerald-500 transition-all duration-500";
-          badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 border border-emerald-500/40 shrink-0";
-          badgeEl.textContent = "✅ АЮУЛГҮЙ";
-          titleEl.textContent = "Эрсдэл илрээгүй";
-          cardEl.className = "bg-white shadow-sm border border-emerald-500/40 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
-          actionBoxEl.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-500/30";
+          scoreEl.textContent = "Шинж илрээгүй";
+          scoreEl.className = "text-xl font-extrabold text-sky-800";
+          barEl.style.width = "12%";
+          barEl.className = "h-full bg-sky-400 transition-all duration-500";
+          badgeEl.className = "px-3 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-300 shrink-0";
+          badgeEl.textContent = "ℹ️ ТАНИЛ ШИНЖГҮЙ";
+          titleEl.textContent = "Түгээмэл шинж илрээгүй";
+          cardEl.className = "bg-white shadow-sm border border-sky-300 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
+          actionBoxEl.className = "p-3.5 rounded-xl bg-sky-50 border border-sky-200";
         }
       }
 
       document.getElementById("btn-run-scan").addEventListener("click", async () => {
         runScannerUI();
         const text = document.getElementById("scanner-input").value.trim();
-        const url = document.getElementById("n8n-url-mode").value;
-        const statusEl = document.getElementById("n8n-status-msg");
+        const statusEl = document.getElementById("ai-status-msg");
         const btn = document.getElementById("btn-run-scan");
         if (!text) {
           showToast("Эхлээд шалгах текстээ оруулна уу!");
@@ -1328,21 +1259,21 @@ setInterval(() => {
         }
         const origLabel = btn.innerHTML;
         btn.disabled = true;
-        btn.innerHTML = "<span>⏳ Локал + n8n Gemini шалгаж байна...</span>";
-        statusEl.innerHTML = "⏳ <strong>Локал дүгнэлт гарлаа — одоо n8n Cloud + Gemini AI-аар давхар баталгаажуулж байна...</strong>";
+        btn.innerHTML = "<span>⏳ Шүүлтүүр + Gemini AI шалгаж байна...</span>";
+        if (statusEl) statusEl.innerHTML = "⏳ <strong>Дотоод шүүлтүүр дууслаа — одоо серверийн Gemini AI-аар давхар баталгаажуулж байна...</strong>";
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 35000);
         try {
-          const resp = await fetch(url, {
+          const resp = await fetch("/api/analyze", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: text, source: "ScamGuard_PWA" }),
+            body: JSON.stringify({ text: text.slice(0, 2000), source: "ScamGuard_PWA" }),
             signal: controller.signal
           });
           clearTimeout(timeoutId);
           const rawBody = await resp.text();
           let data = {};
-          try { data = JSON.parse(rawBody); } catch (_) { data = { message: rawBody }; }
+          try { data = JSON.parse(rawBody); } catch (_) { data = {}; }
           const aiText = data.ai_analysis || data.output || data.explanation_mn || "";
           if (resp.ok && (data.risk_score !== undefined || aiText)) {
             if (data.risk_score !== undefined && !Number.isNaN(Number(data.risk_score))) {
@@ -1357,21 +1288,16 @@ setInterval(() => {
             if (expEl && aiText) {
               expEl.innerHTML = "<span class='inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold mr-1'>✨ Gemini AI</span> " + escapeHtml(String(aiText));
             }
-            const scoreStr = data.risk_score !== undefined ? "n8n эрсдэл: <b>" + data.risk_score + "%</b> | " : "";
-            statusEl.innerHTML = "✅ <strong class='text-emerald-700'>n8n + Gemini AI амжилттай баталгаажууллаа!</strong> " + scoreStr + (aiText ? "<div class='mt-1.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-stone-800'>" + escapeHtml(String(aiText)) + "</div>" : "Ангилал: <b>" + escapeHtml(data.scam_category_mn || "") + "</b>");
-            showToast("Локал + n8n Gemini AI шинжилгээ дууслаа!");
-          } else if (resp.status === 404) {
-            statusEl.innerHTML = "⚠️ <strong class='text-amber-800'>Webhook идэвхгүй байна (404):</strong> n8n дээрээ <b>Publish</b> эсвэл <b>Execute</b> товч дарагдсан эсэхийг шалгана уу.";
+            if (statusEl) {
+              statusEl.innerHTML = "✅ <strong class='text-emerald-700'>Gemini AI гүнзгий шинжилгээ баталгаажууллаа.</strong>" + (aiText ? "<div class='mt-1.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-stone-800'>" + escapeHtml(String(aiText)) + "</div>" : "");
+            }
+            showToast("Шүүлтүүр + Gemini AI шинжилгээ дууслаа!");
           } else {
-            statusEl.innerHTML = "⚠️ <strong class='text-amber-800'>n8n хариу алдаатай (HTTP " + resp.status + "):</strong> " + escapeHtml(data.message || rawBody || "Тодорхойгүй алдаа") + " — <i>n8n дээрх <b>Executions</b> цэсээс шалгана уу.</i>";
+            if (statusEl) statusEl.innerHTML = "ℹ️ <strong>Дотоод дүрмийн шүүлтүүрээр шалгалаа.</strong> Серверийн AI түр ачаалалтай байгаа тул дүгнэлтээ банк, танил руугаа залгаж давхар нягтлаарай.";
           }
         } catch (err) {
           clearTimeout(timeoutId);
-          if (err && err.name === "AbortError") {
-            statusEl.innerHTML = "⏱️ <strong class='text-amber-800'>n8n хариу хүлээх хугацаа дууслаа (35 сек):</strong> Локал шинжилгээ бэлэн хэвээр байгаа. Gemini AI эсвэл Google Sheets Tool удааширсан тул n8n-ийн <b>Executions</b> цэсийг шалгаарай.";
-          } else {
-            statusEl.innerHTML = "⚠️ <strong class='text-amber-800'>n8n серверээс хариу ирсэнгүй:</strong> Локал шинжилгээ бэлэн хэвээр байгаа. Workflow доторх <b>AI Agent</b> алдаа өгсөн эсвэл CORS саатсан байж болно — n8n-ийн <b>Executions</b> таб руу орж шалгана уу.";
-          }
+          if (statusEl) statusEl.innerHTML = "ℹ️ <strong>Дотоод дүрмийн шүүлтүүрээр шалгалаа.</strong> Серверийн AI-тай холбогдож чадсангүй — мөнгө шилжүүлэхээс өмнө заавал утсаар шалгаарай.";
         } finally {
           btn.disabled = false;
           btn.innerHTML = origLabel;
@@ -1381,9 +1307,16 @@ setInterval(() => {
 
       document.getElementById("btn-save-to-dataset").addEventListener("click", () => {
         if (!lastAnalysisResult || !lastAnalysisResult.rawText.trim()) return;
-        dataset.unshift({ id: dataset.length + 1, text: lastAnalysisResult.rawText.trim(), category: lastAnalysisResult.category, categoryName: lastAnalysisResult.categoryName, risk: lastAnalysisResult.score });
-        renderDatasetTable();
-        showToast("Датасетэд амжилттай нэмэгдлээ!");
+        fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: lastAnalysisResult.rawText.trim().slice(0, 2000),
+            source: "Review_Queue",
+            moderation_status: "PENDING_MODERATION"
+          })
+        }).catch(() => {});
+        showToast("Хяналтын санд илгээлээ! Админ баталгаажуулсны дараа датасетэд орно.");
       });
 
       document.getElementById("btn-toggle-extension").addEventListener("click", () => {
@@ -1755,31 +1688,22 @@ setInterval(() => {
           voted: true
         };
 
-        communityReports.unshift(newReport);
-        saveCommunityReports();
-        renderCommunityFeed();
-
-        // Also add to local dataset tab for AI training visibility
-        dataset.unshift({
-          id: dataset.length + 1,
-          text: story + (newReport.entity ? " (" + newReport.entity + ")" : ""),
-          category: "COMMUNITY",
-          categoryName: newReport.category,
-          risk: 90
-        });
-        renderDatasetTable();
-
-        // Fire-and-forget POST to n8n webhook so n8n can log it into Google Sheets
+        // Moderation: do NOT publish unverified phone/account numbers publicly or poison dataset
+        newReport.moderationStatus = "PENDING_MODERATION";
         try {
-          fetch("https://boodoo11.app.n8n.cloud/webhook/scamguard-analyze", {
+          fetch("/api/analyze", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: story, report: newReport, source: "Community_Report" })
+            body: JSON.stringify({
+              text: story.slice(0, 2000),
+              report: newReport,
+              source: "Community_Report_Pending_Moderation"
+            })
           }).catch(() => {});
         } catch (err) {}
 
         document.getElementById("community-report-form").reset();
-        showToast("Таны сэрэмжлүүлэг амжилттай нийтлэгдлээ! Баярлалаа.");
+        showToast("✅ Хүлээн авлаа! Бусдын дугаарыг андуурч буруутгахаас сэргийлж админ шалгасны дараа нийтлэгдэнэ.");
       });
 
       document.getElementById("scanner-input").value = PRESET_TEXTS.mule;
