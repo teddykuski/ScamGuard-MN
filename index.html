@@ -10,11 +10,11 @@
   <meta name="description" content="Монгол хэл дээрх цахим залилан, хуурамч мэдээллийг бодит цагт илрүүлэгч AI апп">
   <meta name="mobile-web-app-capable" content="yes">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://scamguardmongolia.netlify.app/">
-  <meta property="og:title" content="ScamGuard MN — Монгол цахим залилан шалгагч AI апп">
-  <meta property="og:description" content="Сэжигтэй зар, SMS, чат, зургаа 1 секундэд шалгаарай. Татах шаардлагагүй — утсаараа шууд ашиглана!">
-  <meta property="og:image" content="https://scamguardmongolia.netlify.app/icon-512.png">
-  <title>ScamGuard MN — Гар утасны PWA Апп</title>
+  <meta property="og:url" content="https://scamguard-mn.vercel.app/">
+  <meta property="og:title" content="ScamGuard MN — Мөнгө шилжүүлэхээсээ өмнө 1 секундэд шалга">
+  <meta property="og:description" content="Сэжигтэй зар, чат, зургаа хуулаад тавь. Кирилл, галиг хоёуланг нь ойлгоно.">
+  <meta property="og:image" content="https://scamguard-mn.vercel.app/icon-512.png">
+  <title>ScamGuard MN — Мөнгө шилжүүлэхээсээ өмнө 1 секундэд шалга</title>
   <link id="pwa-icon-link" rel="apple-touch-icon" href="./icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link id="pwa-manifest-link" rel="manifest" href="./manifest.json">
@@ -73,44 +73,35 @@
         </div>
         <div class="truncate">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-xl font-bold tracking-tight text-stone-900">ScamGuard <span class="text-emerald-700">MN</span></h1>
-            <span class="px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-500/30">PWA Апп</span>
+            <span class="text-base sm:text-xl font-bold tracking-tight text-stone-900">ScamGuard <span class="text-emerald-700">MN</span></span>
           </div>
-          <p class="text-[11px] sm:text-xs text-stone-600 truncate">Гэр бүл, ахмад настан, хүүхдүүдэд зориулсан энгийн хамгаалалт</p>
+          <p class="text-[11px] sm:text-xs text-stone-600 truncate">Монгол цахим залилан шалгагч</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Desktop Navigation Tabs -->
+        <!-- Desktop Navigation Tabs (Simplified for Citizens) -->
         <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
           <button data-tab="scanner" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-emerald-600 text-white shadow">
             🔍 Шалгагч
           </button>
           <button data-tab="community" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-700 hover:text-stone-900 hover:bg-stone-100">
-            📢 Иргэдийн мэдээлэл (<span id="community-count-badge">4</span>)
-          </button>
-          <button data-tab="simulator" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-700 hover:text-stone-900 hover:bg-stone-100">
-            🧩 Extension Демо
-          </button>
-          <button data-tab="dataset" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-700 hover:text-stone-900 hover:bg-stone-100">
-            📊 Датасет (<span id="dataset-count-badge">16</span>)
+            📢 Сэрэмжлүүлэг
           </button>
         </nav>
 
-        <!-- Install PWA Button -->
         <!-- Emergency Panic Button -->
-        <button id="btn-panic-header" onclick="openPanicModal()" title="Аль хэдийн мөнгө шилжүүлсэн эсвэл линк дарсан бол энд дар!" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-900/20 transition flex items-center gap-1.5 shrink-0">
+        <button id="btn-panic-header" onclick="openPanicModal()" title="Аль хэдийн мөнгө шилжүүлсэн эсвэл линк дарсан бол энд дар!" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5 shrink-0">
           <span>🚨</span>
           <span class="hidden sm:inline">Яаралтай тусламж</span>
           <span class="sm:hidden">102</span>
         </button>
-        <button id="btn-font-size" title="Үсэг томруулах (Ахмад настанд ээлтэй)" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1 shadow-sm">
+        <button id="btn-font-size" title="Үсэг томруулах (Ахмад настанд ээлтэй)" class="px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1">
           <span>Аа+</span>
         </button>
-        <button id="btn-install-pwa" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-900/40 transition flex items-center gap-1.5 shrink-0">
+        <button id="btn-install-pwa" class="px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-semibold transition flex items-center gap-1 shrink-0">
           <span>📲</span>
-          <span class="hidden sm:inline">Утсандаа суулгах</span>
-          <span class="sm:hidden">Суулгах</span>
+          <span class="hidden sm:inline">Суулгах</span>
         </button>
       </div>
     </div>
@@ -137,11 +128,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-stone-700">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-rose-500 pulse-ring shrink-0"></span>
-        <span><strong>2026 статистик:</strong> Цахим орчинд <strong>14,800 хэрэг</strong> бүртгэгдэж (~80% нь залилан), <strong>36%</strong> нь бараа захиалга, <strong>18%</strong> нь сугалаа, <strong>14%</strong> нь фишинг байна.</span>
+        <span><strong>Эх сурвалж (<a href="https://police.gov.mn/" target="_blank" rel="noopener" class="underline hover:text-emerald-700">ЦЕГ</a>):</strong> Цахим залилангийн дийлэнх нь бараа захиалга, хуурамч сугалаа болон фишинг линк хэлбэрээр үйлдэгдэж байна.</span>
       </div>
       <div class="flex items-center gap-2 text-stone-600">
         <span id="network-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-500/20 text-[10px] font-semibold">
-          🟢 Бэлэн (Offline Engine)
+          🟢 Бэлэн • Интернэтгүйд энгийн шүүлтүүр ажиллана
         </span>
       </div>
     </div>
@@ -152,6 +143,10 @@
 
     <!-- TAB 1: AI SCANNER -->
     <section id="view-scanner" class="tab-view space-y-5">
+      <div class="text-center max-w-2xl mx-auto pt-1 pb-1 space-y-1.5">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">Мөнгө шилжүүлэхээсээ өмнө 1 секундэд шалга</h1>
+        <p class="text-xs sm:text-sm text-stone-600">Сэжигтэй зар, чат, зургаа хуулаад тавь. Кирилл, галиг хоёуланг нь ойлгоно.</p>
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
         <!-- Left Column: Input & Quick Paste -->
@@ -192,12 +187,15 @@
             </div>
 
             <textarea id="scanner-input" rows="5" placeholder="Facebook, Messenger, Telegram дээр ирсэн сэжигтэй зурвасаа хуулах эсвэл дээрх '📸 Зураг / Screenshot' товчоор дэлгэцийн зургаа оруулна уу..." class="w-full rounded-xl bg-[#F7F4EE] border border-stone-300 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-stone-900 p-3.5 placeholder-stone-400 outline-none transition resize-y"></textarea>
+            <p class="mt-2 text-[11px] text-stone-500 flex items-start gap-1.5">
+              <span>🔒</span>
+              <span><strong>Нууцлал:</strong> Оруулсан бичвэр гүнзгий шинжилгээний зорилгоор Gemini AI сервер рүү илгээгдэх ба хувийн чат, зураг тань нийтэд хадгалагдахгүй. Нууц үг, регистрийн дугаараа бүү бичээрэй.</span>
+            </p>
 
             <!-- Live Transliteration Preview (Collapsed by default for clean UX) -->
             <details id="translit-preview-box" class="hidden mt-3 p-2.5 rounded-xl bg-stone-100/90 border border-stone-200 text-xs">
               <summary class="cursor-pointer flex items-center justify-between text-stone-700 font-medium select-none">
                 <span>🔤 Латин галиг → Кирилл хөрвүүлэлт харах</span>
-                <span class="text-[10px] bg-indigo-50 text-indigo-700 px-1.5 py-0.5 rounded">NLP</span>
               </summary>
               <p id="translit-preview-text" class="text-stone-700 italic mt-2 pt-2 border-t border-stone-200 leading-relaxed"></p>
             </details>
@@ -222,8 +220,8 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                <button id="btn-run-scan" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
-                  <span>🔍 Шинжлэх (Шүүлтүүр + Gemini AI)</span>
+                <button id="btn-run-scan" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
+                  <span>🔍 Шалгах</span>
                 </button>
               </div>
             </div>
@@ -263,10 +261,10 @@
             <div class="bg-[#F7F4EE] rounded-xl p-4 border border-stone-200 mb-4">
               <div class="flex items-baseline justify-between mb-2">
                 <span class="text-xs text-stone-600">Залилан байх магадлал</span>
-                <span id="risk-score-number" class="text-3xl font-extrabold text-emerald-700">0%</span>
+                <span id="risk-score-number" class="text-xl font-bold text-stone-500">Шалгаагүй</span>
               </div>
-              <div class="w-full h-3 bg-stone-100 rounded-full overflow-hidden">
-                <div id="risk-score-bar" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+              <div class="w-full h-3 bg-stone-200 rounded-full overflow-hidden">
+                <div id="risk-score-bar" class="h-full bg-stone-400 transition-all duration-500" style="width: 0%"></div>
               </div>
             </div>
 
@@ -370,7 +368,7 @@
               </div>
 
               <button type="submit" id="btn-submit-report" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-rose-900/40 transition">
-                📢 Сэрэмжлүүлэг нийтлэх (Апп + n8n)
+                📢 Сэрэмжлүүлэг илгээх
               </button>
             </form>
           </div>
@@ -380,7 +378,7 @@
         <div class="lg:col-span-7 space-y-4">
           <div class="bg-white shadow-sm border border-stone-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-stone-900">🛡️ Иргэдийн сэрэмжлүүлгийн самбар (Community Feed)</h2>
+              <h2 class="text-base font-bold text-stone-900">🛡️ Иргэдийн сэрэмжлүүлгийн самбар</h2>
               <p class="text-xs text-stone-600">Бусад хүмүүст тохиолдсон сүүлийн үеийн залилангийн аргууд болон сэжигтэй данс, утаснуудыг эндээс хайж шалгаарай.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -464,23 +462,19 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
+  <!-- Mobile Bottom Navigation Bar (Simplified) -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white shadow-sm/95 backdrop-blur border-t border-stone-200 flex items-center justify-around px-2 py-1.5">
-    <button data-tab="scanner" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-emerald-700">
+    <button data-tab="scanner" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-4 py-1 rounded-lg text-emerald-700">
       <span class="text-base">🔍</span>
       <span class="text-[10px] font-semibold">Шалгагч</span>
     </button>
-    <button data-tab="community" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-stone-600">
+    <button data-tab="community" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-4 py-1 rounded-lg text-stone-600">
       <span class="text-base">📢</span>
-      <span class="text-[10px] font-medium">Мэдээлэл</span>
+      <span class="text-[10px] font-medium">Сэрэмжлүүлэг</span>
     </button>
-    <button data-tab="simulator" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-stone-600">
-      <span class="text-base">🧩</span>
-      <span class="text-[10px] font-medium">Демо</span>
-    </button>
-    <button data-tab="dataset" class="mobile-nav-tab flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-stone-600">
-      <span class="text-base">📊</span>
-      <span class="text-[10px] font-medium">Датасет</span>
+    <button type="button" onclick="openPanicModal()" class="flex flex-col items-center gap-0.5 px-4 py-1 rounded-lg text-rose-600">
+      <span class="text-base">🚨</span>
+      <span class="text-[10px] font-bold">102 Тусламж</span>
     </button>
   </nav>
 
@@ -507,7 +501,7 @@
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
           <div class="text-[11px] font-bold text-emerald-900">🔗 Гар утсанд татах албан ёсны линк:</div>
           <div class="flex items-center gap-2">
-            <input id="pwa-share-url" type="text" readonly value="https://scamguardmongolia.netlify.app/" class="flex-1 bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-stone-800 outline-none" />
+            <input id="pwa-share-url" type="text" readonly value="https://scamguard-mn.vercel.app/" class="flex-1 bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-stone-800 outline-none" />
             <button id="btn-copy-app-link" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold shrink-0">Хуулах</button>
           </div>
           <button id="btn-share-app-link" type="button" class="w-full py-2 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition">
@@ -515,7 +509,7 @@
           </button>
         </div>
         <p class="text-[11px] text-stone-600">
-          📶 <strong>Офлайн дэмжлэгтэй:</strong> Нэг удаа суулгасны дараа интернэтгүй үед ч залилан шалгана. Интернэттэй болоход шинэчлэлт автоматаар санал болгоно.
+          📶 <strong>Интернэтгүй үед:</strong> Зөвхөн үндсэн дүрмийн шүүлтүүр ажиллана. Харин Gemini AI-ийн гүнзгий шинжилгээ интернэт холболт шаардана.
         </p>
       </div>
       <button id="btn-modal-ok" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
@@ -867,8 +861,8 @@
       };
       if (finalScore >= 40 && topCat === "SAFE") topCat = "FAKE_LOAN";
 
-      let explanation = "Манай санд бүртгэгдсэн түгээмэл залилангийн хэв шинж илрээгүй. Гэхдээ энэ нь 100% аюулгүй гэсэн баталгаа БИШ — мөнгө шилжүүлэхээс өмнө банк эсвэл танил руугаа утсаар заавал шалгаарай.";
-      let action = "Түгээмэл залилангийн шинж илрээгүй ч шинэ төрлийн луйвар байж болзошгүй. Бараагаа нүдээр үзэж, танил/банк руугаа залгаж баталгаажуулалгүй мөнгө бүү шилжүүлээрэй.";
+      let explanation = "Танигдсан залилангийн шинж олдсонгүй. Гэхдээ банк эсвэл 102-оор баталгаажуулаарай — шинэ төрлийн луйвар байж болзошгүй.";
+      let action = "Бараагаа нүдээр үзэх эсвэл банк, танил руугаа утсаар шууд залгаж баталгаажуулалгүй мөнгө бүү шилжүүлээрэй.";
 
       if (finalScore >= 75) {
         if (topCat === "ACCOUNT_MULE") {
@@ -951,7 +945,7 @@
         cardEl.className = "bg-white shadow-sm border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
         actionBoxEl.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-500/40";
       } else {
-        scoreEl.textContent = "Шинж илрээгүй";
+        scoreEl.textContent = "Шинж олдсонгүй";
         scoreEl.className = "text-xl font-extrabold text-sky-800";
         barEl.style.width = "12%";
         barEl.className = "h-full bg-sky-400 transition-all duration-500";
@@ -1011,7 +1005,7 @@
         btn.addEventListener("click", () => {
           const found = dataset.find(d => d.id === parseInt(btn.getAttribute("data-test-id"), 10));
           if (found) {
-            switchTab("scanner");
+            const initTab = new URLSearchParams(window.location.search).get("tab"); switchTab(["scanner","community","simulator","dataset"].includes(initTab) ? initTab : "scanner");
             document.getElementById("scanner-input").value = found.text;
             
       const btnFontSize = document.getElementById("btn-font-size");
@@ -1236,7 +1230,7 @@
           cardEl.className = "bg-white shadow-sm border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-xl transition-all";
           actionBoxEl.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-500/40";
         } else {
-          scoreEl.textContent = "Шинж илрээгүй";
+          scoreEl.textContent = "Шинж олдсонгүй";
           scoreEl.className = "text-xl font-extrabold text-sky-800";
           barEl.style.width = "12%";
           barEl.className = "h-full bg-sky-400 transition-all duration-500";
@@ -1426,7 +1420,7 @@
       function updateNetStatus() {
         const b = document.getElementById("network-status-badge");
         if (navigator.onLine) {
-          b.textContent = "🟢 Онлайн (Offline Engine бэлэн)";
+          b.textContent = "🟢 Бэлэн • Интернэтгүйд энгийн шүүлтүүр ажиллана";
           if (wasOffline) {
             wasOffline = false;
             if (swRegistration) {
@@ -1439,7 +1433,7 @@
           }
         } else {
           wasOffline = true;
-          b.textContent = "🟡 Офлайн горимд ажиллаж байна (Локал AI бэлэн)";
+          b.textContent = "🟡 Интернэтгүй горим — Зөвхөн дүрмийн шүүлтүүр ажиллана";
         }
       }
       window.addEventListener("online", updateNetStatus);
@@ -1598,7 +1592,7 @@
       function renderCommunityFeed() {
         const q = (document.getElementById("community-search").value || "").toLowerCase().trim();
         const cat = document.getElementById("community-filter").value;
-        document.getElementById("community-count-badge").textContent = communityReports.length;
+        const cBadge = document.getElementById("community-count-badge"); if (cBadge) cBadge.textContent = communityReports.length;
 
         const filtered = communityReports.filter(item => {
           const matchCat = cat === "ALL" || item.category === cat;
@@ -1777,7 +1771,8 @@
               <div class="text-[11px] font-bold text-stone-800">ЦЕГ Портал</div>
               <div class="text-xs font-extrabold text-stone-700 mt-0.5">zalilan.113.mn ↗</div>
             </a>
-          </div>
+          
+          <p class="text-[11px] text-stone-500 mt-1.5">ℹ️ Банкны лавлах дугааруудыг 2026 оны 12-р сард шалгасан (сар бүр шинэчилнэ).</p></div>
         </div>
 
         <!-- Step 2: Interactive 4-Step Checklist -->
