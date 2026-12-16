@@ -45,18 +45,14 @@
     }
   
     /* Warm & Friendly Family Accessibility Theme */
-    body.large-text-mode {
-      font-size: 18px !important;
+    html.large-text-mode {
+      font-size: 20px !important;
     }
-    body.large-text-mode textarea,
-    body.large-text-mode input,
-    body.large-text-mode select,
-    body.large-text-mode p,
-    body.large-text-mode button {
-      font-size: 1.08em !important;
-    }
-    body.large-text-mode #res-score-num {
-      font-size: 3.2rem !important;
+    html.large-text-mode textarea,
+    html.large-text-mode input,
+    html.large-text-mode select {
+      font-size: 1.05rem !important;
+      line-height: 1.6 !important;
     }
   </style>
 </head>
@@ -993,7 +989,8 @@
     function renderDatasetTable() {
       const filterVal = document.getElementById("dataset-filter").value;
       const tbody = document.getElementById("dataset-table-body");
-      document.getElementById("dataset-count-badge").textContent = dataset.length;
+      const dBadgeEl = document.getElementById("dataset-count-badge");
+      if (dBadgeEl) dBadgeEl.textContent = dataset.length;
       const filtered = filterVal === "ALL" ? dataset : dataset.filter(d => d.category === filterVal);
 
       tbody.innerHTML = filtered.map((item, idx) => {
@@ -1005,22 +1002,50 @@
         btn.addEventListener("click", () => {
           const found = dataset.find(d => d.id === parseInt(btn.getAttribute("data-test-id"), 10));
           if (found) {
-            const initTab = new URLSearchParams(window.location.search).get("tab"); switchTab(["scanner","community","simulator","dataset"].includes(initTab) ? initTab : "scanner");
+            switchTab("scanner");
             document.getElementById("scanner-input").value = found.text;
-            
-      const btnFontSize = document.getElementById("btn-font-size");
-      if (btnFontSize) {
-        btnFontSize.addEventListener("click", () => {
-          const isLarge = document.body.classList.toggle("large-text-mode");
-          btnFontSize.innerHTML = isLarge ? "<span>Аа- Жижиг</span>" : "<span>Аа+ Том</span>";
-          showToast(isLarge ? "Том үсгийн горим аслаа (уншихад хялбар)" : "Энгийн үсгийн горимд шилжлээ");
-        });
-      }
-      runScannerUI();
+            runScannerUI();
           }
         });
       });
     }
+
+
+    // === Large Font Mode (Аа+ / Аа-) for Elderly Accessibility ===
+    (function initFontSizeToggle() {
+      const btnFontSize = document.getElementById("btn-font-size");
+      if (!btnFontSize) return;
+      function applyLargeMode(enabled, notify) {
+        document.documentElement.classList.toggle("large-text-mode", enabled);
+        document.body.classList.toggle("large-text-mode", enabled);
+        btnFontSize.innerHTML = enabled ? "<span>Аа-</span>" : "<span>Аа+</span>";
+        btnFontSize.setAttribute("aria-pressed", enabled ? "true" : "false");
+        btnFontSize.className = enabled
+          ? "px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-stone-950 border border-amber-500 text-xs sm:text-sm font-extrabold transition flex items-center gap-1 shadow-sm"
+          : "px-2.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition flex items-center gap-1";
+        try { localStorage.setItem("scamguard_large_text", enabled ? "1" : "0"); } catch (_) {}
+        if (notify && typeof showToast === "function") {
+          showToast(enabled ? "Том үсгийн горим аслаа (уншихад хялбар)" : "Энгийн үсгийн горимд шилжлээ");
+        }
+      }
+      try {
+        if (localStorage.getItem("scamguard_large_text") === "1") {
+          applyLargeMode(true, false);
+        }
+      } catch (_) {}
+      btnFontSize.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("large-text-mode");
+        applyLargeMode(next, true);
+      });
+    })();
+
+    // Support ?tab=simulator or ?tab=dataset links from dev.html
+    (function initUrlTab() {
+      const t = new URLSearchParams(window.location.search).get("tab");
+      if (["scanner", "community", "simulator", "dataset"].includes(t)) {
+        switchTab(t);
+      }
+    })();
 
     function escapeHtml(str) {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

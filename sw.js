@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scamguard-mn-v20-vercel';
+const CACHE_NAME = 'scamguard-mn-v21-fontfix';
 const CORE_ASSETS = [
   './',
   './index.html',
